@@ -1,0 +1,37 @@
+cmake_minimum_required(VERSION 3.20)
+
+
+# ===================[ Target project definition ]===================
+# Define project
+project(openglFun)
+
+set(SRC_FILES
+        src/main.cpp
+
+        # Miscs
+        src/logging.hpp
+
+        # App
+        src/application.hpp
+        src/application.cpp
+)
+
+set(INCLUDE_DIRS
+        ${GLFW_INCLUDE_DIRS}
+
+        src/
+)
+
+
+
+add_executable(${PROJECT_NAME}
+        ${SRC_FILES}
+)
+
+target_include_directories(${PROJECT_NAME} PRIVATE
+        ${INCLUDE_DIRS}
+)
+
+target_link_libraries(${PROJECT_NAME} PRIVATE
+        glfw
+)
