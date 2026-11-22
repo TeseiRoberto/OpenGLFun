@@ -3,13 +3,12 @@
 
 int main()
 {
+        oglfun::AppSettings settings;
         oglfun::Application app;
 
-        if( !app.init() )
+        if( !app.init(settings) )
                 return 0;
 
         app.run();
-        app.terminate();
-
         return 0;
 }
