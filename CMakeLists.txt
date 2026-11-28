@@ -9,17 +9,22 @@ set(SRC_FILES
         src/main.cpp
 
         # Miscs
-        src/logging.hpp
+        src/core/logging.hpp
 
         # App
-        src/application.hpp
-        src/application.cpp
+        src/core/application.hpp
+        src/core/application.cpp
+
+        # Demo layer
+        src/demoLayer/demoLayer.hpp
+        src/demoLayer/demoLayer.cpp
 )
 
 set(INCLUDE_DIRS
         ${GLFW_INCLUDE_DIRS}
 
         src/
+        src/core
 )
 
 
