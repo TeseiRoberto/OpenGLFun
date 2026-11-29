@@ -2,6 +2,7 @@
 #include "application.hpp"
 #include "logging.hpp"
 #include "layers/iLayer.hpp"
+#include "glad/glad.h"
 
 #include <functional>
 
@@ -53,7 +54,7 @@ namespace oglfun {
                 }
 
                 glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-                glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
+                glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 4);
 
                 // Try to create the application's main window
                 m_mainWnd = glfwCreateWindow( static_cast<int>(settings.wndWidth), static_cast<int>(settings.wndHeight), settings.appName.c_str(), NULL, NULL);
@@ -73,6 +74,18 @@ namespace oglfun {
                 glfwSetFramebufferSizeCallback( m_mainWnd, &Application::onWindowResized);
 
                 glfwMakeContextCurrent(m_mainWnd);
+
+                // Try to initialize OpenGL using glad
+                if( !gladLoadGL() )
+                {
+                        LOG_ERROR("Application::init() failed: OpenGL initialization failed!");
+
+                        glfwDestroyWindow(m_mainWnd);
+                        m_mainWnd = nullptr;
+
+                        glfwTerminate();
+                        return false;
+                }
 
                 m_currState = State::INITIALIZED;
                 m_skipMainLoopIteration = false;

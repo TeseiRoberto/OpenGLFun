@@ -6,6 +6,8 @@ cmake_minimum_required(VERSION 3.20)
 project(openglFun)
 
 set(SRC_FILES
+        libs/glad/src/glad.c
+
         src/main.cpp
 
         # Miscs
@@ -22,11 +24,11 @@ set(SRC_FILES
 
 set(INCLUDE_DIRS
         ${GLFW_INCLUDE_DIRS}
+        libs/glad/include
 
         src/
         src/core
 )
-
 
 
 add_executable(${PROJECT_NAME}
