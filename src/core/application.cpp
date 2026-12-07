@@ -2,7 +2,6 @@
 #include "application.hpp"
 #include "logging.hpp"
 #include "layers/iLayer.hpp"
-#include "glad/glad.h"
 
 #include <functional>
 
@@ -253,6 +252,9 @@ namespace oglfun {
                 auto* appInstance = static_cast<Application*>( glfwGetWindowUserPointer(wnd) );
                 if(appInstance == nullptr)
                         return;
+
+                // Resize GL viewport
+                glViewport(0, 0, newWidth, newHeight);
 
                 if(appInstance->m_layers.empty())
                         return;

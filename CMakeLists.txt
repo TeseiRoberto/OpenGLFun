@@ -5,6 +5,12 @@ cmake_minimum_required(VERSION 3.20)
 # Define project
 project(openglFun)
 
+#add_compile_options("-ggdb")
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+
 set(SRC_FILES
         libs/glad/src/glad.c
 
@@ -13,9 +19,13 @@ set(SRC_FILES
         # Miscs
         src/core/logging.hpp
 
-        # App
+        # Core app
         src/core/application.hpp
         src/core/application.cpp
+
+        # Core graphics
+        src/core/graphics/shader.hpp
+        src/core/graphics/shader.cpp
 
         # Demo layer
         src/demoLayer/demoLayer.hpp
@@ -28,6 +38,7 @@ set(INCLUDE_DIRS
 
         src/
         src/core
+        src/core/graphics
 )
 
 
@@ -41,4 +52,8 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
         glfw
+)
+
+target_compile_definitions(${PROJECT_NAME} PRIVATE
+        GLFW_INCLUDE_NONE
 )

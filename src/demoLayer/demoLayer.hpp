@@ -4,6 +4,7 @@
 
 #include "core/logging.hpp"
 #include "core/layers/iLayer.hpp"
+#include "core/graphics/shader.hpp"
 
 namespace oglfun {
 
@@ -29,9 +30,18 @@ namespace oglfun {
                 virtual void    onWindowResized(GLFWwindow* wnd, int newWidth, int newHeight) override;
 
         private:
-                Application*    m_app = nullptr;;
-                const int       m_layerNum = 0;
-                static int      LAYER_NUM_COUNTER;
+                bool            areGfxResourcesInit() const;
+
+
+                Application*    m_app = nullptr;
+
+                GLuint          m_vao = 0;              ///< Vertex array used for the demo
+                GLuint          m_vbo = 0;              ///< Vertex buffer used for the demo
+                GLuint          m_ibo = 0;              ///< Index buffer used for the demo
+                Shader          m_mainShader;           ///< Shader program used for the demo
+
+                static const std::filesystem::path VRTX_SHADER_FILE_PATH;
+                static const std::filesystem::path FRAG_SHADER_FILE_PATH;
         };
 
 
