@@ -10,6 +10,8 @@ project(openglFun)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Add dependencies
+add_subdirectory(libs/glm)
 
 set(SRC_FILES
 
@@ -44,6 +46,7 @@ set(INCLUDE_DIRS
         ${GLFW_INCLUDE_DIRS}
         libs/glad/include
         libs/stbImage
+        libs/glm/
 
         src/
         src/core
@@ -61,6 +64,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
         glfw
+        glm
 )
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE
