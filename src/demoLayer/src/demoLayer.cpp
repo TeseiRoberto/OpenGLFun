@@ -4,8 +4,9 @@
 
 namespace oglfun {
 
-        const std::filesystem::path DemoLayer::VRTX_SHADER_FILE_PATH = std::filesystem::path("../resources/shaders/demoVrtxShader.vert");
-        const std::filesystem::path DemoLayer::FRAG_SHADER_FILE_PATH = std::filesystem::path("../resources/shaders/demoFragShader.frag");
+        const std::filesystem::path DemoLayer::VRTX_SHADER_FILE_PATH    = std::filesystem::path("../src/demoLayer/resources/shaders/demoVrtxShader.vert");
+        const std::filesystem::path DemoLayer::FRAG_SHADER_FILE_PATH    = std::filesystem::path("../src/demoLayer/resources/shaders/demoFragShader.frag");
+        const std::filesystem::path DemoLayer::DEMO_TEXTURE_FILE_PATH   = std::filesystem::path("../src/demoLayer/resources/images/crate-texture.jpg");
 
 
         DemoLayer::DemoLayer()
@@ -28,11 +29,11 @@ namespace oglfun {
                         return;
 
                 static const float QUAD_VERTICES[] = {
-                //       X        Y      R       G       B
-                        -0.5f,  0.5f,   1.0f,   0.0f,   0.0f,
-                         0.5f,  0.5f,   0.0f,   1.0f,   0.0f,
-                         0.5f, -0.5f,   0.0f,   0.0f,   1.0f,
-                        -0.5f, -0.5f,   0.0f,   0.0f,   0.0f
+                //        X      Y       U       V
+                        -0.5f,  0.5f,   0.0f,   1.0f,
+                         0.5f,  0.5f,   1.0f,   1.0f,
+                         0.5f, -0.5f,   1.0f,   0.0f,
+                        -0.5f, -0.5f,   0.0f,   0.0f
                 };
 
                 static const uint16_t QUAD_INDICES[] = {
@@ -40,12 +41,26 @@ namespace oglfun {
                         2, 3, 0
                 };
 
+                TextureInfo textureInfo {};
+                textureInfo.format = TextureFormat::R32_G32_B32;
+
+                // Try to load the texture
+                if( !m_demoTexture.load(DEMO_TEXTURE_FILE_PATH, textureInfo) )
+                {
+                        app.detachLayer();
+                        return;
+                }
+
                 // Try to load the shader
                 if( !m_mainShader.load(VRTX_SHADER_FILE_PATH, FRAG_SHADER_FILE_PATH) )
                 {
                         app.detachLayer();
                         return;
                 }
+
+                // Bind texture and shader
+                glActiveTexture(GL_TEXTURE0);
+                m_demoTexture.bind();
 
                 m_mainShader.bind();
 
@@ -58,11 +73,12 @@ namespace oglfun {
                 glBindBuffer(GL_ARRAY_BUFFER, m_vbo);
                 glBufferData(GL_ARRAY_BUFFER, sizeof(QUAD_VERTICES), QUAD_VERTICES, GL_STATIC_DRAW);
 
-                // Define vertex attributes format
-                glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*) 0);
+                // Define vertex attributes format (position attribute)
+                glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*) 0);
                 glEnableVertexAttribArray(0);
 
-                glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*) (2 * sizeof(float)));
+                // UV vertex attribute
+                glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*) (2 * sizeof(float)));
                 glEnableVertexAttribArray(1);
 
                 // Create an index buffer to store the rectangle indices
@@ -77,6 +93,7 @@ namespace oglfun {
 
         void DemoLayer::onDetach(Application& app)
         {
+                m_demoTexture.unload();
                 m_mainShader.unload();
 
                 // Destroy the index buffer
@@ -148,7 +165,8 @@ namespace oglfun {
         */
         bool DemoLayer::areGfxResourcesInit() const
         {
-                return ( m_mainShader.isValid()
+                return ( m_demoTexture.isValid()
+                        && m_mainShader.isValid()
                         && m_vao != 0 && m_vbo != 0 && m_ibo != 0 );
         }
 

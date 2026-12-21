@@ -27,7 +27,8 @@ namespace oglfun {
         */
         Application::~Application()
         {
-                terminate();
+                if(m_currState != State::TERMINATED)
+                        terminate();
         }
 
 

@@ -87,6 +87,7 @@ namespace oglfun {
          * @param vrtxShader Path to the file that contains the vertex shader source code to be loaded
          * @param fragShader Path to the file that contains the fragment shader source code to be loaded
          * @return True on success, false otherwise
+         * @note If a shader program is already loaded by the instance, then it gets unloaded first
         */
         bool Shader::load(const std::filesystem::path& vrtxShader, const std::filesystem::path& fragShader)
         {

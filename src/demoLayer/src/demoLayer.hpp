@@ -5,6 +5,8 @@
 #include "core/logging.hpp"
 #include "core/layers/iLayer.hpp"
 #include "core/graphics/shader.hpp"
+#include "core/graphics/texture.hpp"
+
 
 namespace oglfun {
 
@@ -39,9 +41,11 @@ namespace oglfun {
                 GLuint          m_vbo = 0;              ///< Vertex buffer used for the demo
                 GLuint          m_ibo = 0;              ///< Index buffer used for the demo
                 Shader          m_mainShader;           ///< Shader program used for the demo
+                Texture         m_demoTexture;          ///< Texture to be applied to the demo rect
 
                 static const std::filesystem::path VRTX_SHADER_FILE_PATH;
                 static const std::filesystem::path FRAG_SHADER_FILE_PATH;
+                static const std::filesystem::path DEMO_TEXTURE_FILE_PATH;
         };
 
 
