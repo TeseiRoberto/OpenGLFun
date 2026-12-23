@@ -7,7 +7,7 @@
 #include <filesystem>
 #include <unordered_map>
 
-#include "core/logging.hpp"
+#include "logging.hpp"
 #include "glad/glad.h"
 
 #include "glm/vec3.hpp"

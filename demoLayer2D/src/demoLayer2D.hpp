@@ -1,11 +1,11 @@
 
-#ifndef OGLFUN_DEMO_LAYER_H
-#define OGLFUN_DEMO_LAYER_H
+#ifndef OGLFUN_DEMO_LAYER2D_H
+#define OGLFUN_DEMO_LAYER2D_H
 
-#include "core/logging.hpp"
-#include "core/layers/iLayer.hpp"
-#include "core/graphics/shader.hpp"
-#include "core/graphics/texture.hpp"
+#include "logging.hpp"
+#include "layers/iLayer.hpp"
+#include "graphics/shader.hpp"
+#include "graphics/texture.hpp"
 #include "glm/vec3.hpp"
 #include "glm/mat4x4.hpp"
 #include "glm/gtc/matrix_transform.hpp"
@@ -14,14 +14,14 @@ namespace oglfun {
 
 
         /**
-         * @class DemoLayer
-         * A dummy layer used to test application layers management
+         * @class DemoLayer2D
+         * A demo layer which implements a 2D spinning rectangle
         */
-        class DemoLayer : public ILayer
+        class DemoLayer2D : public ILayer
         {
         public:
-                explicit        DemoLayer();
-                virtual         ~DemoLayer() = default;
+                explicit        DemoLayer2D();
+                virtual         ~DemoLayer2D() = default;
 
                 virtual void    onAttach(Application& app) override;
                 virtual void    onDetach(Application& app) override;
@@ -58,4 +58,4 @@ namespace oglfun {
 
 } // namespace oglfun
 
-#endif // OGLFUN_DEMO_LAYER_H
+#endif // OGLFUN_DEMO_LAYER2D_H

@@ -1,6 +1,6 @@
 
 #include "application.hpp"
-#include "demoLayer/src/demoLayer.hpp"
+#include "demoLayer2D.hpp"
 
 int main()
 {
@@ -10,7 +10,7 @@ int main()
         if( !app.init(settings) )
                 return 0;
 
-        oglfun::DemoLayer* demoLayer = new oglfun::DemoLayer();
+        oglfun::DemoLayer2D* demoLayer = new oglfun::DemoLayer2D();
         app.attachLayer(demoLayer);
 
         app.run();

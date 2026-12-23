@@ -1,15 +1,17 @@
 
-#include "demoLayer.hpp"
-#include "core/application.hpp"
+#include "demoLayer2D.hpp"
+#include "application.hpp"
 
 namespace oglfun {
 
-        const std::filesystem::path DemoLayer::VRTX_SHADER_FILE_PATH    = std::filesystem::path("../src/demoLayer/resources/shaders/demoVrtxShader.vert");
-        const std::filesystem::path DemoLayer::FRAG_SHADER_FILE_PATH    = std::filesystem::path("../src/demoLayer/resources/shaders/demoFragShader.frag");
-        const std::filesystem::path DemoLayer::DEMO_TEXTURE_FILE_PATH   = std::filesystem::path("../src/demoLayer/resources/images/crate-texture.jpg");
+        #define RESOURCES_FOLDER "../../demoLayer2D/resources"
+
+        const std::filesystem::path DemoLayer2D::VRTX_SHADER_FILE_PATH    = std::filesystem::path(RESOURCES_FOLDER "/shaders/demoVrtxShader.vert");
+        const std::filesystem::path DemoLayer2D::FRAG_SHADER_FILE_PATH    = std::filesystem::path(RESOURCES_FOLDER "/shaders/demoFragShader.frag");
+        const std::filesystem::path DemoLayer2D::DEMO_TEXTURE_FILE_PATH   = std::filesystem::path(RESOURCES_FOLDER "/images/crate-texture.jpg");
 
 
-        DemoLayer::DemoLayer()
+        DemoLayer2D::DemoLayer2D()
                 : m_app(nullptr)
                 , m_vao(0)
                 , m_vbo(0)
@@ -22,9 +24,9 @@ namespace oglfun {
         }
 
 
-        void DemoLayer::onAttach(Application& app)
+        void DemoLayer2D::onAttach(Application& app)
         {
-                LOG_WARN("OpenGL demo layer attached!");
+                LOG_INFO("DemoLayer2D attached!");
                 LOG_INFO("Press \"R\" to enable/disable rotation");
                 m_app = &app;
 
@@ -103,7 +105,7 @@ namespace oglfun {
         }
 
 
-        void DemoLayer::onDetach(Application& app)
+        void DemoLayer2D::onDetach(Application& app)
         {
                 m_demoTexture.unload();
                 m_mainShader.unload();
@@ -132,17 +134,17 @@ namespace oglfun {
                         m_vao = 0;
                 }
 
-                LOG_WARN("OpenGL demo layer detached!");
+                LOG_INFO("DemoLayer2D detached!");
         }
 
 
-        void DemoLayer::update()
+        void DemoLayer2D::update()
         {
                 // TODO: Add implementation...
         }
 
 
-        void DemoLayer::render()
+        void DemoLayer2D::render()
         {
                 if( !areGfxResourcesInit() )
                         return;
@@ -171,7 +173,7 @@ namespace oglfun {
         }
 
 
-        void DemoLayer::onKeyEvent(GLFWwindow* wnd, int key, int scanCode, int actions, int mods)
+        void DemoLayer2D::onKeyEvent(GLFWwindow* wnd, int key, int scanCode, int actions, int mods)
         {
                 LOG_INFO("OpenGL demo layer received a KEY event (key: %d, scanCode: %d, actions: %d, mods: %d)", key, scanCode, actions, mods);
 
@@ -181,13 +183,13 @@ namespace oglfun {
         }
 
 
-        void DemoLayer::onMouseButtonEvent(GLFWwindow* wnd, int btn, int actions, int mods)
+        void DemoLayer2D::onMouseButtonEvent(GLFWwindow* wnd, int btn, int actions, int mods)
         {
                 LOG_INFO("OpenGL demo layer received a MOUSE_BUTTON event (btn: %d, actions: %d, mods: %d)", btn, actions, mods);
         }
 
 
-        void DemoLayer::onWindowResized(GLFWwindow* wnd, int newWidth, int newHeight)
+        void DemoLayer2D::onWindowResized(GLFWwindow* wnd, int newWidth, int newHeight)
         {
                 LOG_INFO("OpenGL demo layer received a window resize event (width: %d height: %d)", newWidth, newHeight);
 
@@ -197,11 +199,11 @@ namespace oglfun {
 
 
         /**
-         * @brief DemoLayer::areGfxResourcesInit
+         * @brief DemoLayer2D::areGfxResourcesInit
          * @return True if all the graphics resources necessary for the demo are
          * correcly initialized, false otherwise
         */
-        bool DemoLayer::areGfxResourcesInit() const
+        bool DemoLayer2D::areGfxResourcesInit() const
         {
                 return ( m_demoTexture.isValid()
                         && m_mainShader.isValid()

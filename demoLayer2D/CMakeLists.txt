@@ -1,0 +1,39 @@
+cmake_minimum_required(VERSION 3.20)
+
+
+# ===================[ Target project definition ]===================
+# Define project
+project(demolayer2D)
+
+#add_compile_options("-ggdb")
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Include oglfun core lib
+add_subdirectory(../core BINARY_DIR)
+
+set(SRC_FILES
+
+        src/main.cpp
+        src/demoLayer2D.hpp
+        src/demoLayer2D.cpp
+)
+
+set(INCLUDE_DIRS
+        ${oglfun_core_INCLUDE_DIRS}
+        src/
+)
+
+
+add_executable(${PROJECT_NAME}
+        ${SRC_FILES}
+)
+
+target_include_directories(${PROJECT_NAME} PRIVATE
+        ${INCLUDE_DIRS}
+)
+
+target_link_libraries(${PROJECT_NAME} PRIVATE
+        oglfun_core
+)
