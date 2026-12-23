@@ -14,6 +14,9 @@ namespace oglfun {
                 , m_vao(0)
                 , m_vbo(0)
                 , m_ibo(0)
+                , m_rotateModel(false)
+                , m_wndAspectRatio(1.0f)
+                , m_rotationAxis( glm::vec3(0.0f, 1.0f, 0.0f) )
         {
                 // Nothing to do here...
         }
@@ -22,6 +25,7 @@ namespace oglfun {
         void DemoLayer::onAttach(Application& app)
         {
                 LOG_WARN("OpenGL demo layer attached!");
+                LOG_INFO("Press \"R\" to enable/disable rotation");
                 m_app = &app;
 
                 // Skip initialization of graphic resources if they are already initialized
@@ -88,6 +92,14 @@ namespace oglfun {
 
                 // Define clear color
                 glClearColor(0.75f, 0.35f, 0.0f, 1.0f);
+
+                // Reset model rotation setting
+                m_rotateModel = false;
+
+                // Compute main window's aspect ratio
+                int wndWidth, wndHeight;
+                glfwGetWindowSize( app.getMainWindow(), &wndWidth, &wndHeight );
+                m_wndAspectRatio = wndWidth / wndHeight;
         }
 
 
@@ -135,6 +147,25 @@ namespace oglfun {
                 if( !areGfxResourcesInit() )
                         return;
 
+                glm::mat4 transformMat(1.0f);
+
+                // Update transform matrix, if necessary
+                if(m_rotateModel)
+                {
+                        glm::mat4 modelMat(1.0f);
+                        modelMat = glm::rotate(modelMat, glm::radians(50.0f) * (float) glfwGetTime(), m_rotationAxis);
+
+                        glm::mat4 viewMat(1.0f);
+                        viewMat = glm::translate(viewMat, glm::vec3(0.0f, 0.0f, -3.0f));
+
+                        glm::mat4 projMat(1.0f);
+                        projMat = glm::perspective( glm::radians(45.0f), m_wndAspectRatio, 0.1f, 100.0f );
+
+                        transformMat = projMat * viewMat * modelMat;
+                }
+
+                m_mainShader.setUniform("u_transformMat", transformMat);
+
                 glClear(GL_COLOR_BUFFER_BIT);
                 glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, 0);
         }
@@ -143,6 +174,10 @@ namespace oglfun {
         void DemoLayer::onKeyEvent(GLFWwindow* wnd, int key, int scanCode, int actions, int mods)
         {
                 LOG_INFO("OpenGL demo layer received a KEY event (key: %d, scanCode: %d, actions: %d, mods: %d)", key, scanCode, actions, mods);
+
+                // Toggle model rotation upon R key press
+                if(key == GLFW_KEY_R && actions == GLFW_PRESS)
+                        m_rotateModel = !(m_rotateModel);
         }
 
 
@@ -154,7 +189,10 @@ namespace oglfun {
 
         void DemoLayer::onWindowResized(GLFWwindow* wnd, int newWidth, int newHeight)
         {
-                LOG_INFO("OpenGL demo layer received a window resize event (width: %d height: %d(", newWidth, newHeight);
+                LOG_INFO("OpenGL demo layer received a window resize event (width: %d height: %d)", newWidth, newHeight);
+
+                // Recompute window's aspect ratio
+                m_wndAspectRatio = newWidth / newHeight;
         }
 
 

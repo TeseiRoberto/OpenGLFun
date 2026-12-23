@@ -10,6 +10,11 @@
 #include "core/logging.hpp"
 #include "glad/glad.h"
 
+#include "glm/vec3.hpp"
+#include "glm/mat4x4.hpp"
+#include "glm/mat4x4.hpp"
+#include "glm/gtc/type_ptr.hpp"
+
 namespace oglfun {
 
 
@@ -43,6 +48,14 @@ namespace oglfun {
 
                 void                    bind();
                 inline static void      unbind()                        { glUseProgram(INVALID_PROGRAM_HANDLE); }
+
+                bool                    setUniform(const std::string& name, const glm::vec2& value);
+                bool                    setUniform(const std::string& name, const glm::vec3& value);
+                bool                    setUniform(const std::string& name, const glm::vec4& value);
+
+                bool                    setUniform(const std::string& name, const glm::mat2x2& value);
+                bool                    setUniform(const std::string& name, const glm::mat3x3& value);
+                bool                    setUniform(const std::string& name, const glm::mat4x4& value);
 
         private:
                 std::string             loadFileContent(const std::filesystem::path& path) const;

@@ -57,6 +57,7 @@ namespace oglfun {
                 void                    run();
 
                 inline const State      getState() const        { return m_currState; }
+                inline GLFWwindow*      getMainWindow() const   { return m_mainWnd; }
 
                 bool                    attachLayer(ILayer* layer);
                 ILayer*                 detachLayer();

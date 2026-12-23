@@ -174,6 +174,41 @@ namespace oglfun {
 
 
         /**
+         * @brief Shader::setUniform
+         * Sets uniform @name to @p value.
+         * @return True on success, false otherwise
+         * @warning The shader must be bound before calling any of these methods!
+         * @{
+         */
+
+        /**
+         * @brief DEFINE_METHOD_SHADER_SET_UNIFORM
+         * Utility macro to avoid repetitions during methods definitions...
+         */
+        #define DEFINE_METHOD_SHADER_SET_UNIFORM(valueType, openGlFunc, ...)                    \
+                bool Shader::setUniform(const std::string& name, const valueType& value)        \
+                {                                                                               \
+                        auto uniformHandle = m_uniformsMap.find(name);                          \
+                        if(uniformHandle == m_uniformsMap.end())                                \
+                                return false;                                                   \
+                                                                                                \
+                        openGlFunc(uniformHandle->second, ##__VA_ARGS__);                       \
+                        return true;                                                            \
+                }
+
+        DEFINE_METHOD_SHADER_SET_UNIFORM(glm::vec2, glUniform2f, value.x, value.y)
+        DEFINE_METHOD_SHADER_SET_UNIFORM(glm::vec3, glUniform3f, value.x, value.y, value.z)
+        DEFINE_METHOD_SHADER_SET_UNIFORM(glm::vec4, glUniform4f, value.x, value.y, value.z, value.w)
+
+        DEFINE_METHOD_SHADER_SET_UNIFORM(glm::mat2, glUniformMatrix2fv, 1, GL_FALSE, glm::value_ptr(value))
+        DEFINE_METHOD_SHADER_SET_UNIFORM(glm::mat3, glUniformMatrix3fv, 1, GL_FALSE, glm::value_ptr(value))
+        DEFINE_METHOD_SHADER_SET_UNIFORM(glm::mat4, glUniformMatrix4fv, 1, GL_FALSE, glm::value_ptr(value))
+
+        #undef DEFINE_METHOD_SHADER_SET_UNIFORM
+        /// @} End of doxygen group for Shader::setUniform methods
+
+
+        /**
          * @brief Shader::loadFileContent
          * @return A string with all the content of the file at the specified @p path;
          * an empty string if any error occurs
