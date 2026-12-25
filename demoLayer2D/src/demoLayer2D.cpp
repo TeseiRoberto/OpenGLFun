@@ -175,7 +175,7 @@ namespace oglfun {
 
         void DemoLayer2D::onKeyEvent(GLFWwindow* wnd, int key, int scanCode, int actions, int mods)
         {
-                LOG_INFO("OpenGL demo layer received a KEY event (key: %d, scanCode: %d, actions: %d, mods: %d)", key, scanCode, actions, mods);
+                LOG_INFO("DemoLayer2D received a KEY event (key: %d, scanCode: %d, actions: %d, mods: %d)", key, scanCode, actions, mods);
 
                 // Toggle model rotation upon R key press
                 if(key == GLFW_KEY_R && actions == GLFW_PRESS)
@@ -185,13 +185,13 @@ namespace oglfun {
 
         void DemoLayer2D::onMouseButtonEvent(GLFWwindow* wnd, int btn, int actions, int mods)
         {
-                LOG_INFO("OpenGL demo layer received a MOUSE_BUTTON event (btn: %d, actions: %d, mods: %d)", btn, actions, mods);
+                LOG_INFO("DemoLayer2D received a MOUSE_BUTTON event (btn: %d, actions: %d, mods: %d)", btn, actions, mods);
         }
 
 
         void DemoLayer2D::onWindowResized(GLFWwindow* wnd, int newWidth, int newHeight)
         {
-                LOG_INFO("OpenGL demo layer received a window resize event (width: %d height: %d)", newWidth, newHeight);
+                LOG_INFO("DemoLayer2D received a window resize event (width: %d height: %d)", newWidth, newHeight);
 
                 // Recompute window's aspect ratio
                 m_wndAspectRatio = newWidth / newHeight;

@@ -10,8 +10,6 @@ project(demolayer2D)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Include oglfun core lib
-add_subdirectory(../core BINARY_DIR)
 
 set(SRC_FILES
 
