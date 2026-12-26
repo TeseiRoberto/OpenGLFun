@@ -4,11 +4,9 @@
 
 namespace oglfun {
 
-        #define RESOURCES_FOLDER "../../demoLayer2D/resources"
-
-        const std::filesystem::path DemoLayer2D::VRTX_SHADER_FILE_PATH    = std::filesystem::path(RESOURCES_FOLDER "/shaders/demoVrtxShader.vert");
-        const std::filesystem::path DemoLayer2D::FRAG_SHADER_FILE_PATH    = std::filesystem::path(RESOURCES_FOLDER "/shaders/demoFragShader.frag");
-        const std::filesystem::path DemoLayer2D::DEMO_TEXTURE_FILE_PATH   = std::filesystem::path(RESOURCES_FOLDER "/images/crate-texture.jpg");
+        const std::filesystem::path DemoLayer2D::VRTX_SHADER_FILE_PATH    = std::filesystem::path("resources/shaders/demoVrtxShader.vert");
+        const std::filesystem::path DemoLayer2D::FRAG_SHADER_FILE_PATH    = std::filesystem::path("resources/shaders/demoFragShader.frag");
+        const std::filesystem::path DemoLayer2D::DEMO_TEXTURE_FILE_PATH   = std::filesystem::path("resources/images/crate-texture.jpg");
 
 
         DemoLayer2D::DemoLayer2D()

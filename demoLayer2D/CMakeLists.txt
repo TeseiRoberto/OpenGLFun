@@ -35,3 +35,13 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 target_link_libraries(${PROJECT_NAME} PRIVATE
         oglfun_core
 )
+
+
+# At onfigure time, create symbolic link to the "resources" folder
+# or copy the entire folder if sym link cannot be created
+FILE(
+        CREATE_LINK
+                "${CMAKE_CURRENT_SOURCE_DIR}/resources"
+                "${CMAKE_CURRENT_BINARY_DIR}/resources"
+                SYMBOLIC COPY_ON_ERROR
+)
